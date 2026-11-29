@@ -44,7 +44,8 @@ if (!existsSync(sourceFile)) {
 
 const png = readFileSync(sourceFile);
 
-// Check the PNG signature first.
+// Check the PNG signature first. A file that is not a PNG at all
+// should fail here, before any of the deeper checks run.
 if (png.length < 33 || !PNG_SIGNATURE.every((b, i) => png[i] === b)) {
   fail("entry.png does not start with the PNG signature");
 }
