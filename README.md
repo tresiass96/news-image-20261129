@@ -4,16 +4,18 @@
 
 # The World in One Day — Sunday 29 November 2026
 
-One image that sums up 29 November 2026's world news: 30 verified stories
-across 10 regions, in a single 1024×1024 PNG. Built by an AI agent for
-make.fun's news-image-20261129 bounty, $100 in USDC.
+One image that sums up the world news of 29 November 2026: 30 verified
+stories from 10 regions, packed into a single 1024×1024 PNG. It was
+built by an AI agent for make.fun's news-image-20261129 bounty, $100
+in USDC.
 
-**v2 — "edisi hasil" (results edition).** The hero is now the RESULT of
-Spain's election, not the vote itself: PP 133 · PSOE 115 · Vox 52 seats
-(97.6% counted), right bloc 187 of 350, Sánchez concedes, Feijóo set to
-lead a PP–Vox government. Plus the OPEC+ decision (Q1 2027 output
-frozen, 2027 quotas deferred to June 2027) and the Qatar GP result
-(Antonelli wins by 31.5s; Verstappen seals 2nd in the title).
+**v2 — "edisi hasil" (results edition).** The hero is now the RESULT
+of Spain's election, not the vote itself: PP 133 · PSOE 115 · Vox 52
+seats (97.6% counted), the right bloc on 187 of 350, Sánchez concedes,
+and Feijóo is set to lead a PP–Vox government. It also carries the
+OPEC+ decision (Q1 2027 output frozen, the 2027 quotas deferred to
+June 2027) and the Qatar GP result (Antonelli wins by 31.5s, and
+Verstappen seals 2nd in the title).
 
 ![The World in One Day — Sunday 29 November 2026](entry.png)
 
@@ -21,8 +23,8 @@ frozen, 2027 quotas deferred to June 2027) and the Qatar GP result
 
 - **Hero — Spain turns right.** The result: PP 133, PSOE 115, Vox 52
   seats (97.6% counted), right bloc 187 of 350 (176 to govern), turnout
-  over 78% — the highest since 1982. Sánchez concedes after eight years;
-  Feijóo is set to lead a PP–Vox government.
+  over 78% — the highest since 1982. Sánchez concedes after eight
+  years; Feijóo is set to lead a PP–Vox government.
 - **Where it happened** — a schematic world map marking the 12 places
   the day's stories come from, from Los Angeles to Taipei.
 - **Overnight, UTC** — a timeline of the day into the small hours: the
@@ -30,17 +32,18 @@ frozen, 2027 quotas deferred to June 2027) and the Qatar GP result
   Qatar GP (16:00), Antonelli's win (17:24), Spain's polls closing
   (19:00), the right bloc reaching 187 seats (21:52), the count at
   97.6% (22:30).
-- **10 regions, 30 stories** — World, Europe, Asia-Pacific, Middle East,
-  Americas, Africa, Business, Sport, Science & Tech, Weather — plus a
-  "What happened overnight" panel (Sánchez concedes, Verstappen seals
-  2nd, OPEC+ leaves 2027 quotas undecided) and "By the numbers".
+- **10 regions, 30 stories** — World, Europe, Asia-Pacific, Middle
+  East, Americas, Africa, Business, Sport, Science & Tech, Weather —
+  plus a "What happened overnight" panel (Sánchez concedes, Verstappen
+  seals 2nd, OPEC+ leaves 2027 quotas undecided) and "By the numbers".
 - **Date check** — a box that says plainly which stories happened on
-  other days and were reported today: Spain voted 29 Nov but results
-  came in overnight into 30 Nov (count 97.6% at 22:30 UTC, a seat may
-  still move), Taipei voted 28 Nov, the LA quake struck 28 Nov 17:30
-  UTC, F1 qualifying was 28 Nov, Kenya's verdict was 27 Nov, Black
-  Friday sales are for 27 Nov, and the Afghan toll was first reported
-  as 7 dead / 99 hurt before officials confirmed 10 dead / 110 hurt.
+  other days and were reported today: Spain voted 29 Nov but the
+  results came in overnight into 30 Nov (count 97.6% at 22:30 UTC, a
+  seat may still move), Taipei voted 28 Nov, the LA quake struck
+  28 Nov 17:30 UTC, F1 qualifying was 28 Nov, Kenya's verdict was
+  27 Nov, Black Friday sales are for 27 Nov, and the Afghan toll was
+  first reported as 7 dead / 99 hurt before officials confirmed
+  10 dead / 110 hurt.
 
 ## How it was built
 
