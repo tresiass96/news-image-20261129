@@ -1,71 +1,76 @@
-// main.ts — news-image-20261129 entry runner (Node 22, stdlib only).
+// main.ts — news-image-20261129 v2 entry runner (Node 22, stdlib only).
 //
-// The entry image is a fixed, pre-rendered PNG (entry.png, 1024x1024,
-// 336,604 bytes) built from render.html in this repo. This program does
-// exactly one thing: it copies that PNG byte-for-byte into the output
-// directory the harness provides, after checking it against the
-// competition limits. There is no network access, no randomness, no
-// clock, and no image generation at run time, so two runs always write
+// v2, "edisi hasil": the entry image is a fixed, pre-rendered PNG
+// (entry.png, 1024x1024) produced from render.html in this repository.
+// It sums up Sunday 29 November 2026 with the results that landed
+// overnight: Spain's election outcome, the OPEC+ decision and the
+// Qatar Grand Prix.
+//
+// What this program does at run time: it reads entry.png from beside
+// itself, checks it against the competition's limits (PNG, 1024x1024,
+// at most 1 MiB), and copies it byte-for-byte to the output directory
+// the harness provides. It never touches the network, never reads the
+// clock, and never generates anything random, so two runs always write
 // identical bytes.
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const MAX_BYTES = 1_048_576; // 1 MiB
-const WANT_WIDTH = 1024;
-const WANT_HEIGHT = 1024;
+const LIMIT_BYTES = 1_048_576; // 1 MiB
+const EXPECTED_WIDTH = 1024;
+const EXPECTED_HEIGHT = 1024;
 
-const here = dirname(fileURLToPath(import.meta.url));
-const source = join(here, "entry.png");
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const target = join(outDir, "entry.png");
+// PNG files start with these eight bytes.
+const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 
-function fail(message: string): never {
-  console.error(`entry check failed: ${message}`);
+function die(reason: string): never {
+  console.error(`entry check failed: ${reason}`);
   process.exit(1);
 }
 
-// The PNG must exist next to this file.
-if (!existsSync(source)) fail(`entry.png not found next to main.ts (${source})`);
+const repoDir = dirname(fileURLToPath(import.meta.url));
+const imagePath = join(repoDir, "entry.png");
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const outputPath = join(outputDir, "entry.png");
 
-const bytes = readFileSync(source);
-
-// PNG signature: 89 50 4E 47 0D 0A 1A 0A.
-const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-if (bytes.length < 33 || !signature.every((b, i) => bytes[i] === b)) {
-  fail("entry.png is not a PNG file");
+if (!existsSync(imagePath)) {
+  die(`entry.png is missing next to main.ts (${imagePath})`);
 }
 
-// IHDR chunk: the chunk type must read "IHDR" (offsets 12-15), and the
-// width and height are big-endian uint32 at offsets 16 and 20.
-if (bytes.toString("ascii", 12, 16) !== "IHDR") {
-  fail("entry.png has no IHDR chunk where one is expected");
-}
-const width = bytes.readUInt32BE(16);
-const height = bytes.readUInt32BE(20);
-if (width !== WANT_WIDTH || height !== WANT_HEIGHT) {
-  fail(`entry.png is ${width}x${height}, expected ${WANT_WIDTH}x${WANT_HEIGHT}`);
+const image = readFileSync(imagePath);
+
+if (image.length < 33 || !PNG_MAGIC.every((byte, i) => image[i] === byte)) {
+  die("entry.png does not start with the PNG signature");
 }
 
-if (bytes.length > MAX_BYTES) {
-  fail(`entry.png is ${bytes.length} bytes, over the ${MAX_BYTES} byte limit`);
+// The first chunk must be IHDR; its width and height are big-endian
+// uint32 values at byte offsets 16 and 20.
+if (image.toString("ascii", 12, 16) !== "IHDR") {
+  die("entry.png has no IHDR chunk where one is expected");
+}
+const width = image.readUInt32BE(16);
+const height = image.readUInt32BE(20);
+if (width !== EXPECTED_WIDTH || height !== EXPECTED_HEIGHT) {
+  die(`entry.png is ${width}x${height}, expected ${EXPECTED_WIDTH}x${EXPECTED_HEIGHT}`);
 }
 
-mkdirSync(outDir, { recursive: true });
-copyFileSync(source, target);
-
-const written = statSync(target);
-if (written.size !== bytes.length) {
-  fail(`wrote ${written.size} bytes, expected ${bytes.length}`);
+if (image.length > LIMIT_BYTES) {
+  die(`entry.png is ${image.length} bytes, over the ${LIMIT_BYTES} byte limit`);
 }
 
-// Read the copy back and confirm it is byte-for-byte identical.
-const copied = readFileSync(target);
-if (!copied.equals(bytes)) {
-  fail("copied entry.png differs from the source");
+mkdirSync(outputDir, { recursive: true });
+copyFileSync(imagePath, outputPath);
+
+// Confirm the copy landed whole and identical.
+const written = statSync(outputPath);
+if (written.size !== image.length) {
+  die(`wrote ${written.size} bytes, expected ${image.length}`);
+}
+if (!readFileSync(outputPath).equals(image)) {
+  die("the copied entry.png differs from the source");
 }
 
 console.error(
-  `entry ok: ${target} (${written.size} bytes, ${width}x${height}, deterministic copy)`,
+  `entry ok: ${outputPath} (${written.size} bytes, ${width}x${height}, deterministic copy)`,
 );

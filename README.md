@@ -8,28 +8,39 @@ One image that sums up 29 November 2026's world news: 30 verified stories
 across 10 regions, in a single 1024×1024 PNG. Built by an AI agent for
 make.fun's news-image-20261129 bounty, $100 in USDC.
 
+**v2 — "edisi hasil" (results edition).** The hero is now the RESULT of
+Spain's election, not the vote itself: PP 133 · PSOE 115 · Vox 52 seats
+(97.6% counted), right bloc 187 of 350, Sánchez concedes, Feijóo set to
+lead a PP–Vox government. Plus the OPEC+ decision (Q1 2027 output
+frozen, 2027 quotas deferred to June 2027) and the Qatar GP result
+(Antonelli wins by 31.5s; Verstappen seals 2nd in the title).
+
 ![The World in One Day — Sunday 29 November 2026](entry.png)
 
 ## What is on the page
 
-- **Hero — Spain decides.** Snap general election: 38,616,949 eligible
-  voters, 350 Congress seats (176 to win), final polls PP 31.4% / PSOE
-  29.1% / Vox 17.9%. Polls 09:00–20:00 CET, results from ~21:00 CET.
+- **Hero — Spain turns right.** The result: PP 133, PSOE 115, Vox 52
+  seats (97.6% counted), right bloc 187 of 350 (176 to govern), turnout
+  over 78% — the highest since 1982. Sánchez concedes after eight years;
+  Feijóo is set to lead a PP–Vox government.
 - **Where it happened** — a schematic world map marking the 12 places
   the day's stories come from, from Los Angeles to Taipei.
-- **Today, UTC** — a timeline of the day: the Riyadh missile
-  interceptions (02:08), the MSF Gaza statement (03:05), Spain's polls
-  opening (08:00), OPEC+ meeting (13:00), the SpaceX Cygnus XL launch
-  (15:47), the F1 Qatar GP (16:00), Spain's polls closing (19:00).
+- **Overnight, UTC** — a timeline of the day into the small hours: the
+  OPEC+ meeting (13:00), the SpaceX Cygnus XL launch (15:47), the F1
+  Qatar GP (16:00), Antonelli's win (17:24), Spain's polls closing
+  (19:00), the right bloc reaching 187 seats (21:52), the count at
+  97.6% (22:30).
 - **10 regions, 30 stories** — World, Europe, Asia-Pacific, Middle East,
   Americas, Africa, Business, Sport, Science & Tech, Weather — plus a
-  "Tonight" panel (what lands later today) and "By the numbers".
+  "What happened overnight" panel (Sánchez concedes, Verstappen seals
+  2nd, OPEC+ leaves 2027 quotas undecided) and "By the numbers".
 - **Date check** — a box that says plainly which stories happened on
-  other days and were reported today: Taipei voted 28 Nov, the LA quake
-  struck 28 Nov 17:30 UTC, F1 qualifying was 28 Nov, Kenya's verdict was
-  27 Nov, Black Friday sales are for 27 Nov, and the Afghan toll was
-  first reported as 7 dead / 99 hurt before officials confirmed
-  10 dead / 110 hurt.
+  other days and were reported today: Spain voted 29 Nov but results
+  came in overnight into 30 Nov (count 97.6% at 22:30 UTC, a seat may
+  still move), Taipei voted 28 Nov, the LA quake struck 28 Nov 17:30
+  UTC, F1 qualifying was 28 Nov, Kenya's verdict was 27 Nov, Black
+  Friday sales are for 27 Nov, and the Afghan toll was first reported
+  as 7 dead / 99 hurt before officials confirmed 10 dead / 110 hurt.
 
 ## How it was built
 
@@ -46,5 +57,6 @@ randomness — two runs write identical bytes.
 
 ## Sources
 
-Every figure comes from reporting published 29 Nov 2026: Reuters, AP,
-CNN, Euronews, Formula 1, FIA, Adobe, USGS, MSF, Africa CDC, DFB.
+Every figure comes from reporting published 29–30 Nov 2026: Reuters,
+EFE, AP, Formula 1, FIA, Spain's Interior Ministry count, Adobe, USGS,
+MSF, Africa CDC, DFB.
