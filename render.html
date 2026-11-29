@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Sunday 29 November 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    font-family: Arial, Helvetica, 'Liberation Sans', sans-serif;
+    background: #FBF6EC; color: #1B2A41;
+    width: 1024px; height: 1024px; overflow: hidden;
+  }
+  .page { width: 1024px; height: 1024px; padding: 0 16px; display: flex; flex-direction: column; }
+
+  /* ---------- masthead ---------- */
+  .masthead { height: 72px; border-bottom: 3px solid #1B2A41; display: flex; align-items: flex-end; padding-bottom: 7px; }
+  .masthead .left { flex: 1; }
+  .masthead .kicker { font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #B3271E; }
+  .masthead h1 { font-family: Georgia, 'Times New Roman', 'Liberation Serif', serif; font-size: 36px; line-height: 1.05; font-weight: 700; color: #1B2A41; }
+  .masthead .right { text-align: right; font-size: 12.5px; line-height: 1.45; color: #1B2A41; padding-bottom: 1px; }
+  .masthead .right b { color: #B3271E; }
+
+  /* ---------- hero: Spain ---------- */
+  .hero { height: 104px; background: #B3271E; color: #fff; margin-top: 8px; display: flex; padding: 7px 14px; gap: 16px; }
+  .hero .hleft { flex: 1.55; }
+  .hero .hkicker { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; color: #F5C542; }
+  .hero h2 { font-family: Georgia, 'Times New Roman', 'Liberation Serif', serif; font-size: 25px; line-height: 1.08; font-weight: 700; margin-top: 2px; }
+  .hero .hsub { font-size: 11.5px; line-height: 1.3; margin-top: 4px; color: #FBE9E7; }
+  .hero .hstats { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; border-left: 1px solid rgba(255,255,255,.45); padding-left: 14px; }
+  .hero .stat { font-size: 11px; color: #FBE9E7; line-height: 1.3; }
+  .hero .stat b { font-size: 15px; color: #fff; }
+
+  /* ---------- map ---------- */
+  .mapstrip { height: 118px; margin-top: 6px; }
+  .mapstrip .mtitle { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #0F5F56; margin-bottom: 2px; }
+  .mapstrip .mtitle span { color: #1B2A41; font-weight: 400; letter-spacing: 0; }
+  .mapstrip svg { display: block; }
+
+  /* ---------- timeline ---------- */
+  .timeline { height: 50px; margin-top: 6px; border-top: 1px solid #D8D2C4; border-bottom: 1px solid #D8D2C4; display: flex; align-items: stretch; }
+  .timeline .tlabel { width: 92px; flex: none; display: flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; color: #0F5F56; }
+  .timeline .titem { flex: 1; padding: 5px 7px 4px; border-left: 1px solid #E3DDCF; }
+  .timeline .titem b { display: block; font-size: 12px; color: #B3271E; }
+  .timeline .titem span { display: block; font-size: 10.5px; line-height: 1.25; color: #1B2A41; margin-top: 1px; }
+
+  /* ---------- grid ---------- */
+  .grid { height: 546px; margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 128px 146px 127px 118px; gap: 9px; }
+  .card { border: 1px solid #D8D2C4; border-top: 3px solid #1B2A41; background: #FFFDF7; padding: 7px 10px 6px; overflow: hidden; }
+  .card.red { border-top-color: #B3271E; }
+  .card.teal { border-top-color: #0F5F56; }
+  .card.gold { border-top-color: #A67C00; }
+  .card h3 { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: #1B2A41; margin-bottom: 5px; }
+  .card h3 .sq { display: inline-block; width: 8px; height: 8px; margin-right: 5px; background: #1B2A41; }
+  .card.red h3 .sq { background: #B3271E; }
+  .card.teal h3 .sq { background: #0F5F56; }
+  .card.gold h3 .sq { background: #A67C00; }
+  .story { margin-bottom: 3px; }
+  .story:last-child { margin-bottom: 0; }
+  .story h4 { font-family: Georgia, 'Times New Roman', 'Liberation Serif', serif; font-size: 14.5px; line-height: 1.1; font-weight: 700; color: #1B2A41; }
+  .story p { font-size: 11px; line-height: 1.25; color: #3A4757; margin-top: 1px; }
+  .card.dense .story { margin-bottom: 1px; }
+  .card.dense .story h4 { font-size: 13.5px; line-height: 1.05; }
+  .card.dense .story p { font-size: 10.5px; line-height: 1.15; }
+  .card.dense h3 { margin-bottom: 4px; }
+  .bignum { display: flex; gap: 9px; margin-bottom: 6px; align-items: baseline; }
+  .bignum:last-child { margin-bottom: 0; }
+  .bignum b { font-family: Georgia, 'Times New Roman', 'Liberation Serif', serif; font-size: 19px; color: #B3271E; flex: none; min-width: 76px; }
+  .bignum span { font-size: 12px; line-height: 1.25; color: #3A4757; }
+
+  /* ---------- date check ---------- */
+  .datecheck { height: 66px; margin-top: 8px; border: 2px solid #B3271E; padding: 6px 11px; }
+  .datecheck .dclabel { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #B3271E; }
+  .datecheck p { font-size: 12px; line-height: 1.3; color: #1B2A41; margin-top: 2px; }
+
+  /* ---------- footer ---------- */
+  .footer { height: 26px; margin-top: 6px; border-top: 2px solid #1B2A41; padding-top: 4px; font-size: 10.5px; line-height: 1.3; color: #5A6675; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <div class="left">
+      <div class="kicker">THE WORLD IN ONE DAY</div>
+      <h1>Sunday 29 November 2026</h1>
+    </div>
+    <div class="right"><b>30 stories &middot; 10 regions</b><br>All figures from reporting<br>published 29 Nov 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="hleft">
+      <div class="hkicker">THE DAY&rsquo;S BIG STORY &mdash; SPAIN DECIDES</div>
+      <h2>Spain votes in a snap election that could end an era</h2>
+      <div class="hsub">S&aacute;nchez&rsquo;s PSOE fights to stay in office against Feij&oacute;o&rsquo;s PP &mdash; Vox poised to join government.</div>
+    </div>
+    <div class="hstats">
+      <div class="stat"><b>38,616,949</b> eligible voters</div>
+      <div class="stat"><b>350 seats &middot; 176 to win</b> Congress + 209/267 Senate</div>
+      <div class="stat"><b>PP 31.4 &middot; PSOE 29.1 &middot; Vox 17.9</b> final polls, 23 Nov</div>
+    </div>
+  </div>
+
+  <div class="mapstrip">
+    <div class="mtitle">WHERE IT HAPPENED <span>&mdash; schematic map, shapes simplified, not to scale</span></div>
+    <svg width="992" height="100" viewBox="0 0 992 104">
+      <g fill="#DCE8E4" stroke="#0F5F56" stroke-width="1">
+        <polygon points="28,32 55,12 140,7 230,10 295,22 330,40 318,55 275,64 225,74 175,79 135,73 90,60 50,52 28,44"/>
+        <polygon points="335,8 360,10 366,22 346,25 332,16"/>
+        <polygon points="298,60 355,55 398,68 402,84 375,102 340,102 312,86 298,72"/>
+        <polygon points="478,32 495,13 552,7 588,16 600,32 578,44 540,49 502,46 482,39"/>
+        <polygon points="468,33 535,26 595,31 622,45 618,62 595,84 565,96 535,96 505,78 482,58 462,44"/>
+        <polygon points="602,20 700,5 850,7 958,14 992,28 962,48 902,58 852,74 802,80 752,68 702,54 652,42 612,33"/>
+        <polygon points="800,74 880,69 906,79 890,92 830,95 800,87"/>
+      </g>
+      <g fill="#B3271E" stroke="#fff" stroke-width="1.2">
+        <circle cx="170" cy="33" r="4"/><circle cx="292" cy="27" r="4"/><circle cx="274" cy="37" r="4"/>
+        <circle cx="256" cy="49" r="4"/><circle cx="486" cy="28" r="4"/><circle cx="551" cy="27" r="4"/>
+        <circle cx="591" cy="35" r="4"/><circle cx="625" cy="40" r="4"/><circle cx="692" cy="32" r="4"/>
+        <circle cx="831" cy="40" r="4"/><circle cx="597" cy="61" r="4"/><circle cx="538" cy="63" r="4"/>
+      </g>
+      <g font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1B2A41">
+        <text x="164" y="36" text-anchor="end">Los Angeles</text>
+        <text x="292" y="18" text-anchor="middle">New York</text>
+        <text x="280" y="50" text-anchor="start">Cape Canaveral</text>
+        <text x="250" y="62" text-anchor="end">Tegucigalpa</text>
+        <text x="486" y="18" text-anchor="middle">Madrid</text>
+        <text x="556" y="20" text-anchor="start">Tirana</text>
+        <text x="591" y="48" text-anchor="middle">Gaza</text>
+        <text x="631" y="43" text-anchor="start">Riyadh</text>
+        <text x="692" y="22" text-anchor="middle">Asadabad</text>
+        <text x="837" y="43" text-anchor="start">Taipei</text>
+        <text x="603" y="64" text-anchor="start">Nairobi</text>
+        <text x="532" y="66" text-anchor="end">Kinshasa</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="timeline">
+    <div class="tlabel">TODAY, UTC</div>
+    <div class="titem"><b>02:08</b><span>Saudi intercepts 3 Houthi missiles</span></div>
+    <div class="titem"><b>03:05</b><span>MSF publishes Gaza statement</span></div>
+    <div class="titem"><b>08:00</b><span>Spain polls open (09:00 CET)</span></div>
+    <div class="titem"><b>13:00</b><span>OPEC+ meetings begin</span></div>
+    <div class="titem"><b>15:47</b><span>SpaceX Cygnus XL lifts off</span></div>
+    <div class="titem"><b>16:00</b><span>F1 Qatar GP starts</span></div>
+    <div class="titem"><b>19:00</b><span>Spain polls close (20:00 CET)</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card red">
+      <h3><span class="sq"></span>WORLD</h3>
+      <div class="story"><h4>Gaza clinic strike kills 2 MSF staff</h4><p>MSF toll now 17; IDF says the two were Hamas men</p></div>
+      <div class="story"><h4>Missile aimed at Riyadh intercepted</h4><p>Houthis claim airport, refinery hits; coalition replies</p></div>
+      <div class="story"><h4>OPEC+ meets today, 13:00 GMT</h4><p>Expected to hold Q1 output steady; 21 nations</p></div>
+    </div>
+    <div class="card">
+      <h3><span class="sq"></span>EUROPE</h3>
+      <div class="story"><h4>Albania: 30 hurt in Tirana protests</h4><p>PM Rama resignation calls; tear gas, water cannon used</p></div>
+      <div class="story"><h4>Spain: PP+Vox near 187&ndash;190 seats</h4><p>Final polls: PP 31.4%, PSOE 29.1%, Vox 17.9%</p></div>
+      <div class="story"><h4>100,727 officers guard Spain&rsquo;s vote</h4><p>1.6M first-time voters; 2.6M Spaniards abroad can vote</p></div>
+    </div>
+    <div class="card red">
+      <h3><span class="sq"></span>MIDDLE EAST</h3>
+      <div class="story"><h4>Netanyahu offers Eisenkot first turn</h4><p>Unity deal proposed Sat; the two meet Sunday morning</p></div>
+      <div class="story"><h4>Israel: neither bloc holds 61 seats</h4><p>Likud 53, Eisenkot bloc 48; Eisenkot has until 6 Dec</p></div>
+      <div class="story"><h4>Houthis claim Jazan refinery hit</h4><p>Refinery runs 400,000 bpd; 2 power stations also claimed</p></div>
+    </div>
+    <div class="card teal dense">
+      <h3><span class="sq"></span>ASIA-PACIFIC</h3>
+      <div class="story"><h4>Taipei: Chiang re-elected mayor</h4><p>781,312 votes, 53.7%; Puma Shen 664,586, 45.7%</p></div>
+      <div class="story"><h4>Taiwan: KMT 11 posts, DPP 10</h4><p>DPP flips Taichung, rises from 5 posts to 10</p></div>
+      <div class="story"><h4>Afghanistan: school blast kills 10</h4><p>110 hurt, mostly children; explosives depot blamed</p></div>
+      <div class="story"><h4>China: &lsquo;reunification&rsquo; cannot be stopped</h4><p>Beijing responds to Taiwan vote; Taipei urges respect</p></div>
+    </div>
+    <div class="card">
+      <h3><span class="sq"></span>AMERICAS</h3>
+      <div class="story"><h4>LA quake M5.0, largest since 2014</h4><p>15.84M people felt it; 40+ aftershocks, biggest M4.5</p></div>
+      <div class="story"><h4>Honduras bus crash: 9 killed, 28 hurt</h4><p>Bus plunged into a ravine in Comayagua</p></div>
+      <div class="story"><h4>Macy&rsquo;s 100th parade marches at last</h4><p>First-ever storm delay; 100 balloons, 2.5-mile route</p></div>
+    </div>
+    <div class="card teal">
+      <h3><span class="sq"></span>AFRICA</h3>
+      <div class="story"><h4>Kenya: Mackenzie guilty of 123 deaths</h4><p>Manslaughter verdict Fri; he already serves 200 years</p></div>
+      <div class="story"><h4>Congo Ebola: 12,021 cases, 5,904 dead</h4><p>Africa CDC figures, 26 Nov; outbreak still spreading</p></div>
+      <div class="story"><h4>Guinea-Bissau vote delayed to 2028</h4><p>Military govt postpones elections by two years</p></div>
+    </div>
+    <div class="card gold">
+      <h3><span class="sq"></span>BUSINESS</h3>
+      <div class="story"><h4>Black Friday: $13.1B online in the US</h4><p>+11.1% on last year; beat the $12.9B forecast</p></div>
+      <div class="story"><h4>Cyber Monday: $15.1B expected</h4><p>+6.2%; five-day Thanksgiving period ~$47.5B</p></div>
+      <div class="story"><h4>Holiday season forecast: $275.1B</h4><p>+6.7% on 2025, Adobe says; shoppers started early</p></div>
+    </div>
+    <div class="card red">
+      <h3><span class="sq"></span>SPORT</h3>
+      <div class="story"><h4>F1 Qatar: Russell on pole, 1:21.695</h4><p>Antonelli 2nd, +0.128; Norris 3rd; race tonight, 19:00</p></div>
+      <div class="story"><h4>Paderborn 8&ndash;1 Schalke; Bayern 0&ndash;0</h4><p>Kimmich sent off; Man Utd lose 0&ndash;4 again</p></div>
+      <div class="story"><h4>Saturday scores: Madrid lose 1&ndash;2</h4><p>Inter 4&ndash;0 Genoa; PSG 2&ndash;0 Lorient; Betis 0&ndash;1 Rayo</p></div>
+    </div>
+    <div class="card teal">
+      <h3><span class="sq"></span>SCIENCE &amp; TECH</h3>
+      <div class="story"><h4>SpaceX launches Cygnus XL to the ISS</h4><p>Falcon 9 lifts off 10:47 ET; crop system aboard</p></div>
+      <div class="story"><h4>FCC clears 1M SpaceX AI satellites</h4><p>Starmind data-centre fleet; first satellite by Nov 2033</p></div>
+    </div>
+    <div class="card dense">
+      <h3><span class="sq"></span>WEATHER</h3>
+      <div class="story"><h4>Nor&rsquo;easter: record rain, 66 mph gusts</h4><p>Record 2.18 in rain in NYC; 3,400 flights delayed</p></div>
+      <div class="story"><h4>Storm: 909,000 lost power at peak</h4><p>600,000+ still out Fri; record tides VA to NJ</p></div>
+      <div class="story"><h4>Tabuk, Saudi Arabia: red rain warnings</h4><p>Two red alerts issued for Sunday</p></div>
+    </div>
+    <div class="card gold dense">
+      <h3><span class="sq"></span>TONIGHT</h3>
+      <div class="story"><h4>Spain: polls close 20:00 CET</h4><p>First results expected from ~21:00 CET tonight</p></div>
+      <div class="story"><h4>F1 Qatar GP: lights out 19:00 local</h4><p>Russell leads Antonelli; champion Antonelli starts 2nd</p></div>
+      <div class="story"><h4>OPEC+: decision expected after talks</h4><p>Ministers meet from 13:00 GMT; Q1 targets in focus</p></div>
+    </div>
+    <div class="card">
+      <h3><span class="sq"></span>BY THE NUMBERS</h3>
+      <div class="bignum"><b>2.6M</b><span>Spaniards abroad who can vote today</span></div>
+      <div class="bignum"><b>1,990</b><span>patients a week at the Gaza clinic, now shut</span></div>
+      <div class="bignum"><b>116,726</b><span>votes: Chiang&rsquo;s majority over Shen</span></div>
+    </div>
+  </div>
+
+  <div class="datecheck">
+    <div class="dclabel">DATE CHECK &mdash; READ THIS BEFORE YOU TRUST THE DATES</div>
+    <p>Spain votes <b>TODAY, 29 Nov</b> (polls 09:00&ndash;20:00 CET). Taipei voted 28 Nov; results counted 29 Nov. The LA quake struck 28 Nov, 17:30 UTC (29 Nov, 00:30 WIB). F1 qualifying was 28 Nov; the race is tonight. The Afghan toll was first 7 dead, 99 hurt; later confirmed 10 dead, 110 hurt. Kenya&rsquo;s verdict was Fri 27 Nov. Black Friday sales are for Fri 27 Nov.</p>
+  </div>
+
+  <div class="footer">
+    Sources: Reuters &middot; AP &middot; CNN &middot; Euronews &middot; Formula 1 &middot; FIA &middot; Adobe &middot; USGS &middot; MSF &middot; Africa CDC &middot; DFB &mdash; figures as reported 29 Nov 2026.
+  </div>
+
+</div>
+</body>
+</html>
